@@ -15,7 +15,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
 
 function doGet() {
-  return json_({ success: true, service: 'WebCraft Drive API', version: '1.0.0' });
+  return json_({ success: true, service: 'WebCraft Drive API', version: '1.1.0' });
 }
 
 function doPost(e) {
@@ -36,13 +36,16 @@ function doPost(e) {
     const safeName = String(body.fileName).replace(/[\\/:*?"<>|]/g, '_').slice(0, 120);
     const blob = Utilities.newBlob(bytes, mimeType, safeName);
     const file = folder.createFile(blob);
-    // Public link is required for images embedded in published pages.
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    const fileId = file.getId();
+    // Use Google's lh5 image host so the returned URL can be embedded directly.
+    const imageUrl = 'https://lh5.googleusercontent.com/d/' + fileId;
     return json_({
       success: true,
-      id: file.getId(),
+      id: fileId,
       name: file.getName(),
-      url: 'https://drive.google.com/uc?export=view&id=' + file.getId(),
+      url: imageUrl,
+      imageUrl: imageUrl,
       driveUrl: file.getUrl(),
       owner: user.id
     });
@@ -57,7 +60,7 @@ function validateSupabaseToken_(accessToken) {
   const baseUrl = props.getProperty('SUPABASE_URL');
   const publishableKey = props.getProperty('SUPABASE_PUBLISHABLE_KEY');
   if (!baseUrl || !publishableKey) throw new Error('Supabase Script Properties are not configured');
-  const response = UrlFetchApp.fetch(baseUrl.replace(/\/$/, '') + '/auth/v1/user', {
+  const response = UrlFetchApp.fetch(baseUrl.replace(/\\/$/, '') + '/auth/v1/user', {
     method: 'get',
     headers: { apikey: publishableKey, Authorization: 'Bearer ' + accessToken },
     muteHttpExceptions: true
