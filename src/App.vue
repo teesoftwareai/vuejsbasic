@@ -133,7 +133,7 @@ onUnmounted(() => authSubscription?.unsubscribe())
         <p class="mb-6 text-sm leading-7 text-slate-400">สร้างโปรเจกต์ Supabase แล้วเพิ่ม Environment Variables ในไฟล์ <code class="rounded bg-slate-800 px-2 py-1 text-indigo-300">.env</code> และใน Vercel</p>
         <div class="space-y-3 rounded-2xl border border-slate-700 bg-slate-950/60 p-4 font-mono text-xs text-slate-300">
           <p>VITE_SUPABASE_URL=https://your-project.supabase.co</p>
-          <p>VITE_SUPABASE_ANON_KEY=your-anon-key</p>
+          <p>VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key</p>
         </div>
         <p class="mt-5 text-xs leading-6 text-slate-500">จากนั้นรัน SQL ใน <code>supabase/schema.sql</code> ผ่าน Supabase SQL Editor แล้ว Deploy ใหม่</p>
       </section>
