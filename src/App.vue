@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { supabase, isSupabaseConfigured } from './lib/supabase'
+import CmsWorkspace from './components/CmsWorkspace.vue'
 import { Users, ShieldCheck, Mail, LockKeyhole, UserRound, Phone, LogOut, LayoutDashboard, CheckCircle2, AlertCircle, LoaderCircle, Sparkles } from 'lucide-vue-next'
 
 const mode = ref('login')
@@ -138,34 +139,7 @@ onUnmounted(() => authSubscription?.unsubscribe())
         <p class="mt-5 text-xs leading-6 text-slate-500">จากนั้นรัน SQL ใน <code>supabase/schema.sql</code> ผ่าน Supabase SQL Editor แล้ว Deploy ใหม่</p>
       </section>
 
-      <section v-else-if="user" class="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
-        <div class="glass rounded-3xl p-7 sm:p-9">
-          <div class="mb-8 flex items-start justify-between">
-            <div><p class="mb-2 text-xs font-semibold uppercase tracking-[.2em] text-indigo-300">Member dashboard</p><h1 class="text-2xl font-semibold text-white">ยินดีต้อนรับ 👋</h1></div>
-            <button @click="signOut" class="flex items-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-xs text-slate-400 transition hover:border-rose-400/50 hover:text-rose-300"><LogOut :size="15" /> ออกจากระบบ</button>
-          </div>
-          <div class="mb-6 flex items-center gap-4 rounded-2xl border border-indigo-400/15 bg-indigo-400/[.06] p-4">
-            <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-xl font-semibold text-white">{{ initials }}</div>
-            <div class="min-w-0"><h2 class="truncate font-medium text-white">{{ displayName }}</h2><p class="truncate text-xs text-slate-400">{{ user.email }}</p></div>
-            <span class="ml-auto rounded-full bg-emerald-400/10 px-3 py-1 text-[11px] text-emerald-300">สมาชิก</span>
-          </div>
-          <div class="space-y-4">
-            <div class="flex items-center gap-3 text-sm text-slate-400"><Mail :size="17" class="text-indigo-300" /><span class="truncate">{{ user.email }}</span></div>
-            <div class="flex items-center gap-3 text-sm text-slate-400"><ShieldCheck :size="17" class="text-emerald-300" /> บัญชีได้รับการยืนยันผ่านระบบ Supabase</div>
-          </div>
-          <div class="mt-8 rounded-2xl border border-slate-700/70 p-4"><div class="mb-1 flex items-center gap-2 text-sm text-slate-300"><Sparkles :size="16" class="text-amber-300" /> พื้นที่สมาชิกของคุณ</div><p class="text-xs leading-6 text-slate-500">จัดการข้อมูลส่วนตัวและดูแลบัญชีสมาชิกได้จากหน้านี้</p></div>
-        </div>
-
-        <div class="glass rounded-3xl p-7 sm:p-9">
-          <div class="mb-7 flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-slate-800 text-indigo-300"><LayoutDashboard :size="19" /></div><div><h2 class="font-semibold text-white">ข้อมูลส่วนตัว</h2><p class="text-xs text-slate-500">แก้ไขข้อมูลสมาชิกของคุณ</p></div></div>
-          <form @submit.prevent="saveProfile" class="space-y-5">
-            <label class="block"><span class="mb-2 block text-sm text-slate-300">ชื่อ - นามสกุล</span><div class="relative"><UserRound class="absolute left-3 top-3.5 text-slate-500" :size="17" /><input v-model="profile.full_name" class="field pl-10" placeholder="กรอกชื่อ - นามสกุล" maxlength="100" /></div></label>
-            <label class="block"><span class="mb-2 block text-sm text-slate-300">อีเมล</span><div class="relative"><Mail class="absolute left-3 top-3.5 text-slate-500" :size="17" /><input :value="user.email" class="field cursor-not-allowed pl-10 opacity-60" disabled /></div></label>
-            <label class="block"><span class="mb-2 block text-sm text-slate-300">เบอร์โทรศัพท์</span><div class="relative"><Phone class="absolute left-3 top-3.5 text-slate-500" :size="17" /><input v-model="profile.phone" class="field pl-10" placeholder="08X-XXX-XXXX" maxlength="20" /></div></label>
-            <button :disabled="saving" class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 font-medium text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"><LoaderCircle v-if="saving" class="animate-spin" :size="17" /><CheckCircle2 v-else :size="17" /> {{ saving ? 'กำลังบันทึก...' : 'บันทึกข้อมูล' }}</button>
-          </form>
-        </div>
-      </section>
+      <section v-else-if="user" class="mx-auto max-w-7xl"><CmsWorkspace :user="user" @sign-out="signOut" /></section>
 
       <section v-else class="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
         <div class="max-w-xl">
