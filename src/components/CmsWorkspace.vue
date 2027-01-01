@@ -117,6 +117,8 @@ async function uploadImage(event, block = null) {
     })
     const result = await response.json()
     if (!result.success) throw new Error(result.error || 'อัปโหลดไม่สำเร็จ')
+    const { error: mediaError } = await supabase.from('cms_media').insert({ user_id: props.user.id, file_name: file.name, mime_type: file.type, file_size: file.size, drive_file_id: result.id, public_url: result.url })
+    if (mediaError) throw mediaError
     if (block) block.image = result.url
     else site.value.logo_url = result.url
     tell('อัปโหลดรูปภาพไปยัง Google Drive แล้ว')
