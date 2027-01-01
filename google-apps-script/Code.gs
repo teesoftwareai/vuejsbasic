@@ -60,7 +60,7 @@ function validateSupabaseToken_(accessToken) {
   const baseUrl = props.getProperty('SUPABASE_URL');
   const publishableKey = props.getProperty('SUPABASE_PUBLISHABLE_KEY');
   if (!baseUrl || !publishableKey) throw new Error('Supabase Script Properties are not configured');
-  const response = UrlFetchApp.fetch(baseUrl.replace(/\\/$/, '') + '/auth/v1/user', {
+  const response = UrlFetchApp.fetch(baseUrl.replace(/\/+$/, '') + '/auth/v1/user', {
     method: 'get',
     headers: { apikey: publishableKey, Authorization: 'Bearer ' + accessToken },
     muteHttpExceptions: true
