@@ -2,10 +2,6 @@
 -- Run in Supabase SQL Editor. Safe to re-run.
 create extension if not exists pgcrypto;
 
-alter table public.profiles add column if not exists role text not null default 'member';
-alter table public.profiles drop constraint if exists profiles_role_check;
-alter table public.profiles add constraint profiles_role_check check (role in ('member','admin'));
-
 create table if not exists public.cms_site_settings (
   user_id uuid primary key references auth.users(id) on delete cascade,
   site_name text not null default 'เว็บไซต์ของฉัน',
@@ -87,5 +83,3 @@ insert into public.cms_templates(id,name,category,description,schema) values
 ('restaurant','Taste Restaurant','ร้านอาหาร','เว็บไซต์ร้านอาหารและคาเฟ่','{"hero":"รสชาติที่ทำให้ทุกวันพิเศษ"}')
 on conflict(id) do update set name=excluded.name,category=excluded.category,description=excluded.description,schema=excluded.schema;
 
--- Promote your own account to administrator after signing up:
--- update public.profiles set role='admin' where id=(select id from auth.users where email='YOUR_EMAIL');
