@@ -32,11 +32,13 @@ npm install
 สร้างไฟล์ `.env` ที่ root ของโปรเจกต์ โดยคัดลอกจาก `.env.example`
 
 ```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
-เปิด Supabase Dashboard > Project Settings > API เพื่อคัดลอก Project URL และ publishable/anon key (ห้ามนำ service_role key มาใส่ใน Frontend)
+โค้ดยังรองรับชื่อตัวแปรเดิม `VITE_SUPABASE_ANON_KEY` เพื่อไม่ให้การตั้งค่า Vercel ที่มีอยู่เดิมใช้งานไม่ได้ แต่แนะนำให้เปลี่ยนเป็น `VITE_SUPABASE_PUBLISHABLE_KEY` ในการตั้งค่าใหม่
+
+เปิด Supabase Dashboard > Project Settings > API Keys เพื่อคัดลอก Project URL และ Publishable key (ห้ามนำ Secret key หรือ service_role key มาใส่ใน Frontend)
 
 รันโปรเจกต์:
 
@@ -48,7 +50,7 @@ npm run dev
 
 ## 2. ตั้งค่าฐานข้อมูล Supabase
 
-1. สร้างโปรเจกต์ใหม่ที่ https://supabase.com/dashboard
+1. เปิดโปรเจกต์ที่ https://supabase.com/dashboard
 2. เปิดเมนู **SQL Editor**
 3. เปิดไฟล์ `supabase/schema.sql` ใน Repository แล้วคัดลอก SQL ทั้งหมดไป Run
 4. เปิด **Authentication > URL Configuration** และกำหนด Site URL เป็น URL ที่ใช้งานจริง
@@ -63,10 +65,11 @@ SQL จะสร้างตาราง `public.profiles`, เปิดใช�
 3. Framework Preset เลือก **Vite**
 4. Build Command: `npm run build`
 5. Output Directory: `dist`
-6. ไปที่ Project Settings > Environment Variables แล้วเพิ่ม:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-7. กด Deploy หรือ Redeploy เพื่อให้ Environment Variables มีผล
+6. ไปที่ Project Settings > Environment Variables แล้วเพิ่มค่าต่อไปนี้ให้ครบทั้ง Production, Preview และ Development ตามสภาพแวดล้อมที่ใช้งาน:
+   - `VITE_SUPABASE_URL` = Project URL จาก Supabase
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` = Publishable key จาก Supabase
+7. หากมี `VITE_SUPABASE_ANON_KEY` เดิมอยู่ โค้ดยังรองรับชื่อนี้ได้ แต่แนะนำให้ย้ายไปใช้ `VITE_SUPABASE_PUBLISHABLE_KEY`
+8. กด Redeploy Deployment ล่าสุด เพื่อให้ Build ใหม่อ่าน Environment Variables ที่บันทึกไว้
 
 ไฟล์ `vercel.json` ตั้งค่า rewrite สำหรับ Vue Router / SPA fallback ไว้แล้ว
 
@@ -91,8 +94,8 @@ vuejsbasic/
 ```
 
 ## หมายเหตุด้านความปลอดภัย
-- ใช้เฉพาะ Supabase publishable key หรือ anon key ใน Frontend
-- ห้ามใส่ Supabase service_role key ใน `.env` ฝั่ง Vite หรือใน GitHub
+- ใช้เฉพาะ Supabase Publishable key หรือ legacy anon key ใน Frontend
+- ห้ามใส่ Supabase Secret key หรือ service_role key ใน `.env` ฝั่ง Vite หรือใน GitHub
 - RLS เป็นตัวควบคุมสิทธิ์ข้อมูลในฐานข้อมูล อย่าปิด RLS ใน Production
 - หากเปิด Email Confirmation สมาชิกต้องกดยืนยันอีเมลก่อนเข้าสู่ระบบได้
 
